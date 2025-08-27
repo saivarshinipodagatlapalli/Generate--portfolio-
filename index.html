@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio - P. Saivarshini</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: maroon;
+    }
+    .portfolio, .generator {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: maroon;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: darkred;
+    }
+    .generated-portfolio {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-left: 4px solid maroon;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Fixed Portfolio -->
+  <div class="portfolio">
+    <h1>My Portfolio</h1>
+    <p><strong>Name:</strong> P. Saivarshini</p>
+    <p><strong>Age:</strong> 18</p>
+    <p><strong>Skills:</strong> HTML, CSS, Python</p>
+    <p><strong>Projects:</strong> Online Portfolio Website, College Event Management System</p>
+    <p><strong>Extra Curricular Activities:</strong> Yoga, Sports Club, Drawing</p>
+    <p><strong>Contact:</strong> saivarshinipodagatlapalli@gmail.com</p>
+  </div>
+
+
+  <!-- Portfolio Generator -->
+  <div class="generator">
+    <h2>Create Your Own Portfolio</h2>
+    <form id="portfolioForm">
+      <label>Name: <input type="text" id="name" required></label>
+      <label>Age: <input type="number" id="age" required></label>
+      <label>Skills: <input type="text" id="skills" placeholder="e.g. HTML, CSS, Python"></label>
+      <label>Projects: <textarea id="projects" placeholder="List your projects"></textarea></label>
+      <label>Extra Curricular Activities: <textarea id="activities" placeholder="e.g. Sports, Music"></textarea></label>
+      <label>Contact: <input type="email" id="contact" placeholder="your@email.com"></label>
+      <button type="button" onclick="generatePortfolio()">Generate Portfolio</button>
+    </form>
+
+
+    <div id="output" class="generated-portfolio"></div>
+  </div>
+
+
+  <script>
+    function generatePortfolio() {
+      const name = document.getElementById("name").value;
+      const age = document.getElementById("age").value;
+      const skills = document.getElementById("skills").value;
+      const projects = document.getElementById("projects").value;
+      const activities = document.getElementById("activities").value;
+      const contact = document.getElementById("contact").value;
+
+
+      const output = `
+        <h3>${name}'s Portfolio</h3>
+        <p><strong>Age:</strong> ${age}</p>
+        <p><strong>Skills:</strong> ${skills}</p>
+        <p><strong>Projects:</strong> ${projects}</p>
+        <p><strong>Extra Curricular Activities:</strong> ${activities}</p>
+        <p><strong>Contact:</strong> ${contact}</p>
+      `;
+      document.getElementById("output").innerHTML = output;
+    }
+  </script>
+
+
+</body>
+</html>
